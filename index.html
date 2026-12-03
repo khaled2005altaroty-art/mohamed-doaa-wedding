@@ -11,13 +11,10 @@
     --card: #FFFFFF;
     --gold: #B89246;
     --gold-light: #E5C88B;
-    --gold-dark: #8B6924;
     --ink: #26221E;
     --muted: #6C655D;
     --cream: #F3ECE0;
     --note-bg: #FAF6EE;
-    --door-bg: #231C16;
-    --door-grad: linear-gradient(160deg, #2D231B 0%, #1C1510 100%);
   }
 
   * {
@@ -45,7 +42,7 @@
     align-items: center;
     justify-content: center;
     overflow: hidden;
-    transition: visibility 0.4s ease 1.15s;
+    transition: visibility 0.3s ease 1.15s;
   }
 
   #gate-wrapper.is-open {
@@ -58,32 +55,28 @@
     top: 0;
     bottom: 0;
     width: 50vw;
-    background: var(--door-grad);
+    background: linear-gradient(160deg, #2D231B 0%, #1C1510 100%);
     z-index: 10000;
-    transition: transform 1.2s cubic-bezier(0.68, -0.15, 0.27, 1.1);
+    transition: transform 1.15s cubic-bezier(0.68, -0.15, 0.27, 1.1);
     box-shadow: inset 0 0 60px rgba(0, 0, 0, 0.55);
-    display: flex;
-    align-items: center;
   }
 
   .gate-door-right {
     right: 0;
     transform-origin: right center;
-    justify-content: flex-start;
     border-left: 2px solid rgba(229, 200, 139, 0.45);
   }
 
   .gate-door-left {
     left: 0;
     transform-origin: left center;
-    justify-content: flex-end;
     border-right: 2px solid rgba(229, 200, 139, 0.45);
   }
 
   .gate-door::before {
     content: "";
     position: absolute;
-    inset: 16px;
+    inset: 14px;
     border: 1px solid rgba(229, 200, 139, 0.35);
     border-radius: 12px;
     pointer-events: none;
@@ -97,18 +90,17 @@
     transform: rotateY(-78deg) translateX(-25%);
   }
 
-  /* لوحة العنوان الخارجية على البوابة */
   .gate-center-sign {
     position: relative;
     z-index: 10002;
     max-width: 92vw;
-    width: 390px;
-    background: rgba(31, 24, 18, 0.94);
+    width: 380px;
+    background: rgba(31, 24, 18, 0.95);
     border: 1.5px solid var(--gold-light);
     border-radius: 24px;
-    padding: 32px 24px 28px;
+    padding: 30px 22px 26px;
     box-shadow: 0 24px 65px rgba(0, 0, 0, 0.45);
-    transition: opacity 0.45s ease, transform 0.45s ease;
+    transition: opacity 0.4s ease, transform 0.4s ease;
   }
 
   #gate-wrapper.is-open .gate-center-sign {
@@ -118,22 +110,21 @@
   }
 
   .gate-crest {
-    width: 62px;
-    height: 62px;
-    margin: 0 auto 14px;
+    width: 60px;
+    height: 60px;
+    margin: 0 auto 12px;
     border-radius: 50%;
     background: linear-gradient(135deg, #E5C88B, #A88236);
     color: #1F1812;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 28px;
-    box-shadow: 0 8px 24px rgba(229, 200, 139, 0.35);
+    font-size: 26px;
   }
 
   .gate-main-title {
     font-family: 'Amiri', serif;
-    font-size: 38px;
+    font-size: 36px;
     font-weight: 700;
     color: #F6E2B3;
     line-height: 1.25;
@@ -141,20 +132,19 @@
 
   .gate-sub-title {
     font-family: 'Cormorant Garamond', serif;
-    font-size: 22px;
+    font-size: 21px;
     font-weight: 600;
     color: #D9B773;
     letter-spacing: 1.5px;
     direction: ltr;
-    margin-top: 2px;
   }
 
   .gate-couple {
-    margin-top: 14px;
-    padding-top: 12px;
+    margin-top: 12px;
+    padding-top: 10px;
     border-top: 1px dashed rgba(229, 200, 139, 0.35);
     font-family: 'Amiri', serif;
-    font-size: 25px;
+    font-size: 24px;
     color: #FFFDF8;
   }
 
@@ -164,22 +154,20 @@
     letter-spacing: 2px;
     color: #D9B773;
     direction: ltr;
-    margin-top: 2px;
   }
 
   .gate-open-btn {
-    margin-top: 20px;
+    margin-top: 18px;
     background: linear-gradient(135deg, #E5C88B, #B89246);
     color: #1F1812;
     border: none;
-    padding: 12px 32px;
+    padding: 11px 30px;
     border-radius: 50px;
     font-family: 'Cairo', sans-serif;
-    font-size: 16px;
+    font-size: 15px;
     font-weight: 700;
     cursor: pointer;
     box-shadow: 0 10px 25px rgba(184, 146, 70, 0.4);
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
     line-height: 1.35;
   }
 
@@ -188,11 +176,6 @@
     font-family: 'Montserrat', sans-serif;
     font-size: 11px;
     font-weight: 600;
-  }
-
-  .gate-open-btn:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 14px 30px rgba(184, 146, 70, 0.55);
   }
 
   /* زر الصوت العائم */
@@ -211,7 +194,6 @@
     font-weight: 700;
     cursor: pointer;
     box-shadow: 0 10px 24px rgba(158, 120, 48, 0.28);
-    transition: all 0.25s ease;
   }
 
   .audio-fab.paused {
@@ -224,23 +206,22 @@
   .page {
     max-width: 740px;
     margin: 0 auto;
-    padding: 36px 18px 110px;
+    padding: 36px 16px 110px;
   }
 
   .card {
     background: var(--card);
     border: 1px solid #EDE5D6;
     border-radius: 24px;
-    padding: 34px 22px;
-    margin-bottom: 24px;
+    padding: 34px 20px;
+    margin-bottom: 22px;
     box-shadow: 0 14px 36px rgba(38, 35, 32, 0.04);
-    position: relative;
   }
 
-  /* إطار البوكيه الدائري */
+  /* بوكيه الورد الدائري */
   .bouquet-ring {
-    width: 146px;
-    height: 146px;
+    width: 140px;
+    height: 140px;
     margin: 0 auto 18px;
     border-radius: 50%;
     padding: 5px;
@@ -248,9 +229,6 @@
     border: 2px solid #D8BA7A;
     box-shadow: 0 10px 24px rgba(184, 146, 70, 0.14);
     overflow: hidden;
-    display: flex;
-    align-items: center;
-    justify-content: center;
   }
 
   .bouquet-inner {
@@ -272,8 +250,8 @@
   }
 
   .bouquet-svg {
-    width: 82%;
-    height: 82%;
+    width: 84%;
+    height: 84%;
     display: none;
   }
 
@@ -287,7 +265,7 @@
 
   .bismillah-ar {
     font-family: 'Amiri', serif;
-    font-size: 32px;
+    font-size: 31px;
     font-weight: 700;
     color: #2B2623;
     line-height: 1.5;
@@ -296,25 +274,23 @@
   .bismillah-en {
     font-family: 'Montserrat', sans-serif;
     direction: ltr;
-    font-size: 15px;
+    font-size: 14px;
     color: #5C5752;
     margin-top: 2px;
-    line-height: 1.55;
   }
 
-  /* صندوق الرسالة المنقط */
   .welcome-box {
     background: var(--note-bg);
     border: 1.5px dashed #DEC694;
     border-radius: 18px;
-    padding: 24px 18px;
-    margin: 24px auto;
+    padding: 22px 16px;
+    margin: 22px auto;
     max-width: 580px;
   }
 
   .welcome-ar {
     font-family: 'Aref Ruqaa', 'Amiri', serif;
-    font-size: 24px;
+    font-size: 23px;
     font-weight: 700;
     color: #3A322B;
     line-height: 1.75;
@@ -323,9 +299,9 @@
   .welcome-en {
     font-family: 'Montserrat', sans-serif;
     direction: ltr;
-    font-size: 13px;
+    font-size: 12.5px;
     font-weight: 600;
-    letter-spacing: 0.6px;
+    letter-spacing: 0.5px;
     color: #4A443F;
     margin-top: 12px;
     line-height: 1.75;
@@ -334,10 +310,10 @@
 
   .quran-verse {
     font-family: 'Amiri', serif;
-    font-size: 27px;
+    font-size: 26px;
     font-weight: 700;
     color: #2B2623;
-    line-height: 1.95;
+    line-height: 1.9;
     max-width: 580px;
     margin: 18px auto 8px;
   }
@@ -356,22 +332,21 @@
     content: "";
     flex: 1;
     height: 1px;
-    background: linear-gradient(to right, transparent, var(--gold-soft), var(--gold));
+    background: linear-gradient(to right, transparent, var(--gold-light), var(--gold));
   }
 
   .diamond-divider::after {
-    background: linear-gradient(to left, transparent, var(--gold-soft), var(--gold));
+    background: linear-gradient(to left, transparent, var(--gold-light), var(--gold));
   }
 
   .diamond-icon {
     color: var(--gold);
     font-size: 13px;
-    line-height: 1;
   }
 
   .names-ar {
     font-family: 'Amiri', serif;
-    font-size: 44px;
+    font-size: 42px;
     font-weight: 700;
     color: var(--ink);
     line-height: 1.25;
@@ -379,7 +354,7 @@
 
   .names-en {
     font-family: 'Cormorant Garamond', serif;
-    font-size: 34px;
+    font-size: 32px;
     font-weight: 700;
     color: var(--ink);
     direction: ltr;
@@ -403,7 +378,7 @@
 
   .heading-ar {
     font-family: 'Amiri', serif;
-    font-size: 30px;
+    font-size: 29px;
     font-weight: 700;
     color: var(--gold);
     line-height: 1.25;
@@ -411,7 +386,7 @@
 
   .heading-en {
     font-family: 'Cormorant Garamond', serif;
-    font-size: 21px;
+    font-size: 20px;
     font-weight: 600;
     color: var(--muted);
     direction: ltr;
@@ -420,8 +395,8 @@
 
   .grid-3 {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 14px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
     margin-top: 16px;
   }
 
@@ -429,18 +404,18 @@
     background: var(--cream);
     border: 1px solid #E7DEC9;
     border-radius: 16px;
-    padding: 18px 12px;
+    padding: 16px 10px;
   }
 
   .info-label {
-    font-size: 13px;
+    font-size: 12.5px;
     color: var(--muted);
     margin-bottom: 6px;
     font-weight: 600;
   }
 
   .info-val-ar {
-    font-size: 17px;
+    font-size: 15.5px;
     font-weight: 700;
     color: var(--ink);
   }
@@ -448,7 +423,7 @@
   .info-val-en {
     font-family: 'Montserrat', sans-serif;
     direction: ltr;
-    font-size: 13px;
+    font-size: 12px;
     font-weight: 600;
     color: var(--muted);
     margin-top: 4px;
@@ -456,52 +431,53 @@
 
   .countdown {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 10px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
     margin-top: 16px;
+    direction: ltr;
   }
 
   .cd-box {
     background: var(--cream);
-    border: 1px solid var(--gold-soft);
+    border: 1px solid #DEC694;
     border-radius: 14px;
-    padding: 14px 6px;
+    padding: 14px 4px;
   }
 
   .cd-num {
     display: block;
     font-family: 'Montserrat', sans-serif;
-    font-size: 26px;
+    font-size: 24px;
     font-weight: 700;
     color: var(--gold);
   }
 
   .cd-lbl-ar {
     display: block;
-    font-size: 13px;
+    font-size: 12.5px;
     font-weight: 700;
     color: var(--ink);
+    margin-top: 2px;
   }
 
   .cd-lbl-en {
     display: block;
     font-family: 'Montserrat', sans-serif;
-    font-size: 11px;
+    font-size: 10.5px;
     color: var(--muted);
   }
 
   .btn-gold {
     display: inline-block;
-    margin-top: 22px;
+    margin-top: 20px;
     background: linear-gradient(135deg, #C7A155, #A47E35);
     color: #FFF;
     text-decoration: none;
-    padding: 12px 30px;
+    padding: 12px 28px;
     border-radius: 50px;
     font-weight: 700;
     font-size: 15px;
     box-shadow: 0 8px 20px rgba(164, 126, 53, 0.25);
-    transition: transform 0.2s ease;
     line-height: 1.45;
   }
 
@@ -512,34 +488,18 @@
     font-weight: 500;
   }
 
-  .btn-gold:hover {
-    transform: translateY(-2px);
-  }
-
-  @media (max-width: 480px) {
-    .gate-main-title {
-      font-size: 32px;
-    }
-    .bismillah-ar {
-      font-size: 28px;
-    }
-    .welcome-ar {
-      font-size: 20px;
-    }
-    .quran-verse {
-      font-size: 22px;
+  @media (max-width: 600px) {
+    .grid-3 {
+      grid-template-columns: 1fr;
     }
     .names-ar {
-      font-size: 36px;
+      font-size: 35px;
     }
     .names-en {
-      font-size: 28px;
-    }
-    .countdown {
-      gap: 6px;
+      font-size: 27px;
     }
     .cd-num {
-      font-size: 21px;
+      font-size: 20px;
     }
   }
 </style>
@@ -551,7 +511,7 @@
     <div class="gate-door gate-door-right"></div>
     <div class="gate-door gate-door-left"></div>
 
-    <div class="gate-center-sign">
+    <div class="gate-center-sign" id="gate-sign">
       <div class="gate-crest">💍</div>
       <div class="gate-main-title">دعوة زفاف</div>
       <div class="gate-sub-title">WEDDING INVITATION</div>
@@ -573,7 +533,6 @@
   <!-- محتوى الدعوة -->
   <main class="page">
     <section class="card">
-      <!-- بوكيه الورد داخل إطار دائري ذهبي -->
       <div class="bouquet-ring">
         <div class="bouquet-inner fallback" id="bouquet-box">
           <img src="bouquet.jpg" alt="بوكيه ورد" class="bouquet-img" onload="document.getElementById('bouquet-box').classList.remove('fallback')" onerror="document.getElementById('bouquet-box').classList.add('fallback')">
@@ -592,11 +551,9 @@
         </div>
       </div>
 
-      <!-- البسملة -->
       <div class="bismillah-ar">بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ</div>
       <div class="bismillah-en">In the name of Allah, the Most Gracious, the Most Merciful</div>
 
-      <!-- صندوق الترحيب المنقط -->
       <div class="welcome-box">
         <div class="welcome-ar">
           بقلوب مليئة بالحب والامتنان، ندعوكم بكل سرور لمشاركتنا الاحتفال بيوم زفافنا ❤️❤️
@@ -606,7 +563,6 @@
         </div>
       </div>
 
-      <!-- الآية القرآنية -->
       <div class="quran-verse">
         ﴿ وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً ﴾
       </div>
@@ -691,82 +647,11 @@
   (function () {
     const gateWrapper = document.getElementById('gate-wrapper');
     const openGateBtn = document.getElementById('open-gate-btn');
+    const gateSign = document.getElementById('gate-sign');
     const audio = document.getElementById('bg-music');
     const audioBtn = document.getElementById('audio-btn');
     let isPlaying = false;
 
     function syncAudioButton() {
       if (isPlaying) {
-        audioBtn.textContent = '⏸ إيقاف الموسيقى';
-        audioBtn.classList.remove('paused');
-      } else {
-        audioBtn.textContent = '▶ تشغيل الموسيقى';
-        audioBtn.classList.add('paused');
-      }
-    }
-
-    function openGate() {
-      gateWrapper.classList.add('is-open');
-      if (audio) {
-        audio.play().then(function () {
-          isPlaying = true;
-          syncAudioButton();
-        }).catch(function () {
-          isPlaying = false;
-          syncAudioButton();
-        });
-      }
-    }
-
-    openGateBtn.addEventListener('click', function (e) {
-      e.stopPropagation();
-      openGate();
-    });
-
-    document.querySelector('.gate-center-sign').addEventListener('click', openGate);
-
-    audioBtn.addEventListener('click', function () {
-      if (!audio) return;
-      if (!audio.paused) {
-        audio.pause();
-        isPlaying = false;
-        syncAudioButton();
-      } else {
-        audio.play().then(function () {
-          isPlaying = true;
-          syncAudioButton();
-        }).catch(function () {
-          isPlaying = false;
-          syncAudioButton();
-        });
-      }
-    });
-
-    const weddingDate = new Date("2026-12-15T18:00:00").getTime();
-
-    function updateCountdown() {
-      const now = Date.now();
-      const diff = weddingDate - now;
-
-      if (diff <= 0) {
-        document.getElementById('days').textContent = "00";
-        document.getElementById('hours').textContent = "00";
-        document.getElementById('minutes').textContent = "00";
-        document.getElementById('seconds').textContent = "00";
-        return;
-      }
-
-      const pad = function (n) { return String(n).padStart(2, '0'); };
-      document.getElementById('days').textContent = pad(Math.floor(diff / (1000 * 60 * 60 * 24)));
-      document.getElementById('hours').textContent = pad(Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)));
-      document.getElementById('minutes').textContent = pad(Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60)));
-      document.getElementById('seconds').textContent = pad(Math.floor((diff % (1000 * 60)) / 1000));
-    }
-
-    updateCountdown();
-    setInterval(updateCountdown, 1000);
-  })();
-</script>
-
-</body>
-</html>
+        audioBtn
