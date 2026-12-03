@@ -7,14 +7,17 @@
 <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@300;400;600;700&family=Cormorant+Garamond:wght@500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #F9F5EE;
+    --bg: #F7F2E8;
     --card: #FFFFFF;
     --gold: #B89246;
-    --gold-soft: #E7D5AE;
-    --ink: #262320;
-    --muted: #6F6A63;
+    --gold-light: #E5C88B;
+    --gold-dark: #8B6924;
+    --ink: #26221E;
+    --muted: #6C655D;
     --cream: #F3ECE0;
     --note-bg: #FAF6EE;
+    --door-bg: #231C16;
+    --door-grad: linear-gradient(160deg, #2D231B 0%, #1C1510 100%);
   }
 
   * {
@@ -32,118 +35,164 @@
     overflow-x: hidden;
   }
 
-  /* شاشة الظرف الفخمة */
-  #envelope-overlay {
+  /* بوابة الزفاف المزدوجة */
+  #gate-wrapper {
     position: fixed;
     inset: 0;
-    z-index: 999;
-    background: radial-gradient(circle at top, #FCF9F3 0%, #EFE6D5 100%);
+    z-index: 9999;
+    perspective: 1800px;
     display: flex;
-    flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 20px;
-    transition: opacity 0.6s ease, visibility 0.6s ease;
+    overflow: hidden;
+    transition: visibility 0.4s ease 1.15s;
   }
 
-  #envelope-overlay.opened {
-    opacity: 0;
+  #gate-wrapper.is-open {
     visibility: hidden;
     pointer-events: none;
   }
 
-  .luxury-envelope {
-    width: 350px;
-    max-width: 92vw;
-    background: #FFF;
-    border: 1px solid var(--gold-soft);
-    border-radius: 18px;
-    padding: 34px 24px 28px;
-    box-shadow: 0 24px 60px rgba(38, 35, 32, 0.12);
-    position: relative;
-    cursor: pointer;
-    margin-bottom: 20px;
-    transition: transform 0.3s ease;
+  .gate-door {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    width: 50vw;
+    background: var(--door-grad);
+    z-index: 10000;
+    transition: transform 1.2s cubic-bezier(0.68, -0.15, 0.27, 1.1);
+    box-shadow: inset 0 0 60px rgba(0, 0, 0, 0.55);
+    display: flex;
+    align-items: center;
   }
 
-  .luxury-envelope:hover {
-    transform: translateY(-4px);
+  .gate-door-right {
+    right: 0;
+    transform-origin: right center;
+    justify-content: flex-start;
+    border-left: 2px solid rgba(229, 200, 139, 0.45);
   }
 
-  .luxury-envelope::before {
+  .gate-door-left {
+    left: 0;
+    transform-origin: left center;
+    justify-content: flex-end;
+    border-right: 2px solid rgba(229, 200, 139, 0.45);
+  }
+
+  .gate-door::before {
     content: "";
     position: absolute;
-    inset: 8px;
-    border: 1px dashed rgba(184, 146, 70, 0.45);
-    border-radius: 14px;
+    inset: 16px;
+    border: 1px solid rgba(229, 200, 139, 0.35);
+    border-radius: 12px;
     pointer-events: none;
   }
 
-  .seal-badge {
-    width: 64px;
-    height: 64px;
+  #gate-wrapper.is-open .gate-door-right {
+    transform: rotateY(78deg) translateX(25%);
+  }
+
+  #gate-wrapper.is-open .gate-door-left {
+    transform: rotateY(-78deg) translateX(-25%);
+  }
+
+  /* لوحة العنوان الخارجية على البوابة */
+  .gate-center-sign {
+    position: relative;
+    z-index: 10002;
+    max-width: 92vw;
+    width: 390px;
+    background: rgba(31, 24, 18, 0.94);
+    border: 1.5px solid var(--gold-light);
+    border-radius: 24px;
+    padding: 32px 24px 28px;
+    box-shadow: 0 24px 65px rgba(0, 0, 0, 0.45);
+    transition: opacity 0.45s ease, transform 0.45s ease;
+  }
+
+  #gate-wrapper.is-open .gate-center-sign {
+    opacity: 0;
+    transform: scale(0.92);
+    pointer-events: none;
+  }
+
+  .gate-crest {
+    width: 62px;
+    height: 62px;
     margin: 0 auto 14px;
     border-radius: 50%;
-    background: linear-gradient(135deg, #D8B467, #9E7830);
-    color: #FFF;
+    background: linear-gradient(135deg, #E5C88B, #A88236);
+    color: #1F1812;
     display: flex;
     align-items: center;
     justify-content: center;
     font-size: 28px;
-    box-shadow: 0 10px 24px rgba(158, 120, 48, 0.35);
+    box-shadow: 0 8px 24px rgba(229, 200, 139, 0.35);
   }
 
-  .env-title {
+  .gate-main-title {
     font-family: 'Amiri', serif;
-    font-size: 32px;
+    font-size: 38px;
     font-weight: 700;
-    color: var(--ink);
-    line-height: 1.2;
+    color: #F6E2B3;
+    line-height: 1.25;
   }
 
-  .env-title-en {
+  .gate-sub-title {
     font-family: 'Cormorant Garamond', serif;
-    font-size: 24px;
+    font-size: 22px;
     font-weight: 600;
-    color: var(--ink);
+    color: #D9B773;
+    letter-spacing: 1.5px;
     direction: ltr;
     margin-top: 2px;
   }
 
-  .env-sub {
-    font-family: 'Montserrat', sans-serif;
-    font-size: 11px;
-    letter-spacing: 2.5px;
-    color: var(--gold);
-    font-weight: 600;
-    margin-top: 8px;
+  .gate-couple {
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px dashed rgba(229, 200, 139, 0.35);
+    font-family: 'Amiri', serif;
+    font-size: 25px;
+    color: #FFFDF8;
   }
 
-  .open-trigger {
-    background: linear-gradient(135deg, #C7A155, #A47E35);
-    color: #FFF;
-    border: none;
-    padding: 12px 34px;
-    border-radius: 50px;
-    font-family: 'Cairo', sans-serif;
-    font-size: 15px;
-    font-weight: 700;
-    cursor: pointer;
-    box-shadow: 0 10px 24px rgba(164, 126, 53, 0.3);
-    transition: transform 0.2s ease;
-    line-height: 1.4;
-  }
-
-  .open-trigger span {
-    display: block;
+  .gate-couple-en {
     font-family: 'Montserrat', sans-serif;
     font-size: 12px;
-    font-weight: 500;
-    opacity: 0.95;
+    letter-spacing: 2px;
+    color: #D9B773;
+    direction: ltr;
+    margin-top: 2px;
   }
 
-  .open-trigger:hover {
+  .gate-open-btn {
+    margin-top: 20px;
+    background: linear-gradient(135deg, #E5C88B, #B89246);
+    color: #1F1812;
+    border: none;
+    padding: 12px 32px;
+    border-radius: 50px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 10px 25px rgba(184, 146, 70, 0.4);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    line-height: 1.35;
+  }
+
+  .gate-open-btn span {
+    display: block;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+  }
+
+  .gate-open-btn:hover {
     transform: translateY(-2px);
+    box-shadow: 0 14px 30px rgba(184, 146, 70, 0.55);
   }
 
   /* زر الصوت العائم */
@@ -213,7 +262,6 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    position: relative;
   }
 
   .bouquet-img {
@@ -469,6 +517,9 @@
   }
 
   @media (max-width: 480px) {
+    .gate-main-title {
+      font-size: 32px;
+    }
     .bismillah-ar {
       font-size: 28px;
     }
@@ -495,23 +546,27 @@
 </head>
 <body>
 
-  <!-- شاشة الظرف -->
-  <div id="envelope-overlay">
-    <div class="luxury-envelope" onclick="openInvitation()">
-      <div class="seal-badge">💍</div>
-      <div class="env-title">محمد & دعاء</div>
-      <div class="env-title-en">Mohamed & Doaa</div>
-      <div class="env-sub">WEDDING INVITATION</div>
+  <!-- بوابة الزفاف المزدوجة -->
+  <div id="gate-wrapper">
+    <div class="gate-door gate-door-right"></div>
+    <div class="gate-door gate-door-left"></div>
+
+    <div class="gate-center-sign">
+      <div class="gate-crest">💍</div>
+      <div class="gate-main-title">دعوة زفاف</div>
+      <div class="gate-sub-title">WEDDING INVITATION</div>
+      <div class="gate-couple">محمد &amp; دعاء</div>
+      <div class="gate-couple-en">MOHAMED &amp; DOAA</div>
+      <button type="button" class="gate-open-btn" id="open-gate-btn">
+        افتح البوابة
+        <span>Open Gate</span>
+      </button>
     </div>
-    <button class="open-trigger" onclick="openInvitation()">
-      افتح الدعوة
-      <span>Open Invitation</span>
-    </button>
   </div>
 
   <!-- زر الصوت العائم -->
-  <button id="audio-btn" class="audio-fab paused" onclick="toggleAudio()">⏸ إيقاف الموسيقى</button>
-  <audio id="bg-music" loop>
+  <button type="button" id="audio-btn" class="audio-fab paused">▶ تشغيل الموسيقى</button>
+  <audio id="bg-music" loop preload="auto">
     <source src="music.mp3" type="audio/mpeg">
   </audio>
 
@@ -593,7 +648,7 @@
         </div>
       </div>
 
-      <a href="https://www.google.com/maps/search/?api=1&query=قرية+خمسة+الانوار+بحر+البقر" target="_blank" class="btn-gold">
+      <a href="https://www.google.com/maps/search/?api=1&query=قرية+خمسة+الانوار+بحر+البقر" target="_blank" rel="noopener noreferrer" class="btn-gold">
         📍 الموقع على الخريطة
         <span>View on Google Maps</span>
       </a>
@@ -610,4 +665,108 @@
       <div class="countdown">
         <div class="cd-box">
           <span class="cd-num" id="days">00</span>
-          <span class="cd-lbl-ar">يوم
+          <span class="cd-lbl-ar">يوم</span>
+          <span class="cd-lbl-en">Days</span>
+        </div>
+        <div class="cd-box">
+          <span class="cd-num" id="hours">00</span>
+          <span class="cd-lbl-ar">ساعة</span>
+          <span class="cd-lbl-en">Hours</span>
+        </div>
+        <div class="cd-box">
+          <span class="cd-num" id="minutes">00</span>
+          <span class="cd-lbl-ar">دقيقة</span>
+          <span class="cd-lbl-en">Minutes</span>
+        </div>
+        <div class="cd-box">
+          <span class="cd-num" id="seconds">00</span>
+          <span class="cd-lbl-ar">ثانية</span>
+          <span class="cd-lbl-en">Seconds</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+<script>
+  (function () {
+    const gateWrapper = document.getElementById('gate-wrapper');
+    const openGateBtn = document.getElementById('open-gate-btn');
+    const audio = document.getElementById('bg-music');
+    const audioBtn = document.getElementById('audio-btn');
+    let isPlaying = false;
+
+    function syncAudioButton() {
+      if (isPlaying) {
+        audioBtn.textContent = '⏸ إيقاف الموسيقى';
+        audioBtn.classList.remove('paused');
+      } else {
+        audioBtn.textContent = '▶ تشغيل الموسيقى';
+        audioBtn.classList.add('paused');
+      }
+    }
+
+    function openGate() {
+      gateWrapper.classList.add('is-open');
+      if (audio) {
+        audio.play().then(function () {
+          isPlaying = true;
+          syncAudioButton();
+        }).catch(function () {
+          isPlaying = false;
+          syncAudioButton();
+        });
+      }
+    }
+
+    openGateBtn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      openGate();
+    });
+
+    document.querySelector('.gate-center-sign').addEventListener('click', openGate);
+
+    audioBtn.addEventListener('click', function () {
+      if (!audio) return;
+      if (!audio.paused) {
+        audio.pause();
+        isPlaying = false;
+        syncAudioButton();
+      } else {
+        audio.play().then(function () {
+          isPlaying = true;
+          syncAudioButton();
+        }).catch(function () {
+          isPlaying = false;
+          syncAudioButton();
+        });
+      }
+    });
+
+    const weddingDate = new Date("2026-12-15T18:00:00").getTime();
+
+    function updateCountdown() {
+      const now = Date.now();
+      const diff = weddingDate - now;
+
+      if (diff <= 0) {
+        document.getElementById('days').textContent = "00";
+        document.getElementById('hours').textContent = "00";
+        document.getElementById('minutes').textContent = "00";
+        document.getElementById('seconds').textContent = "00";
+        return;
+      }
+
+      const pad = function (n) { return String(n).padStart(2, '0'); };
+      document.getElementById('days').textContent = pad(Math.floor(diff / (1000 * 60 * 60 * 24)));
+      document.getElementById('hours').textContent = pad(Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)));
+      document.getElementById('minutes').textContent = pad(Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60)));
+      document.getElementById('seconds').textContent = pad(Math.floor((diff % (1000 * 60)) / 1000));
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+  })();
+</script>
+
+</body>
+</html>
