@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>دعوة زفاف محمد ودعاء | Mohamed & Doaa Wedding</title>
-<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@300;400;600;700&family=Cormorant+Garamond:wght@500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@300;400;600;700&family=Cormorant+Garamond:wght@500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
     --bg: #F9F5EE;
@@ -14,6 +14,7 @@
     --ink: #262320;
     --muted: #6F6A63;
     --cream: #F3ECE0;
+    --note-bg: #FAF6EE;
   }
 
   * {
@@ -26,25 +27,9 @@
     background: var(--bg);
     color: var(--ink);
     font-family: 'Cairo', sans-serif;
-    line-height: 1.8;
+    line-height: 1.85;
     text-align: center;
     overflow-x: hidden;
-  }
-
-  .en-text {
-    font-family: 'Montserrat', sans-serif;
-    direction: ltr;
-    display: block;
-    color: var(--muted);
-    font-size: 0.88em;
-    margin-top: 2px;
-  }
-
-  .en-serif {
-    font-family: 'Cormorant Garamond', serif;
-    direction: ltr;
-    display: block;
-    letter-spacing: 0.5px;
   }
 
   /* شاشة الظرف الفخمة */
@@ -167,104 +152,196 @@
     bottom: 20px;
     left: 20px;
     z-index: 900;
-    background: var(--card);
-    color: var(--ink);
-    border: 1px solid var(--gold);
-    padding: 9px 16px;
+    background: linear-gradient(135deg, #D8B467, #B89246);
+    color: #FFF;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    padding: 10px 18px;
     border-radius: 50px;
     font-family: 'Cairo', sans-serif;
     font-size: 13px;
     font-weight: 700;
     cursor: pointer;
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+    box-shadow: 0 10px 24px rgba(158, 120, 48, 0.28);
     transition: all 0.25s ease;
   }
 
-  .audio-fab.playing {
-    background: var(--gold);
-    color: #FFF;
+  .audio-fab.paused {
+    background: var(--card);
+    color: var(--ink);
+    border-color: var(--gold);
   }
 
   /* محتوى الدعوة */
   .page {
     max-width: 740px;
     margin: 0 auto;
-    padding: 46px 18px 100px;
+    padding: 36px 18px 110px;
   }
 
   .card {
     background: var(--card);
     border: 1px solid #EDE5D6;
     border-radius: 24px;
-    padding: 38px 24px;
+    padding: 34px 22px;
     margin-bottom: 24px;
     box-shadow: 0 14px 36px rgba(38, 35, 32, 0.04);
     position: relative;
   }
 
-  .card::before {
-    content: "";
-    position: absolute;
-    inset: 8px;
-    border: 1px solid rgba(184, 146, 70, 0.18);
-    border-radius: 18px;
-    pointer-events: none;
+  /* إطار البوكيه الدائري */
+  .bouquet-ring {
+    width: 146px;
+    height: 146px;
+    margin: 0 auto 18px;
+    border-radius: 50%;
+    padding: 5px;
+    background: #FFF;
+    border: 2px solid #D8BA7A;
+    box-shadow: 0 10px 24px rgba(184, 146, 70, 0.14);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }
 
-  .bismillah {
+  .bouquet-inner {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    overflow: hidden;
+    background: #FCF9F2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+
+  .bouquet-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .bouquet-svg {
+    width: 82%;
+    height: 82%;
+    display: none;
+  }
+
+  .bouquet-inner.fallback .bouquet-img {
+    display: none;
+  }
+
+  .bouquet-inner.fallback .bouquet-svg {
+    display: block;
+  }
+
+  .bismillah-ar {
     font-family: 'Amiri', serif;
-    font-size: 26px;
-    color: var(--gold);
-    margin-bottom: 12px;
+    font-size: 32px;
+    font-weight: 700;
+    color: #2B2623;
+    line-height: 1.5;
   }
 
-  .lead-ar {
-    color: var(--ink);
-    font-size: 16px;
-    max-width: 560px;
-    margin: 0 auto;
-  }
-
-  .lead-en {
+  .bismillah-en {
     font-family: 'Montserrat', sans-serif;
     direction: ltr;
-    color: var(--muted);
-    font-size: 14px;
-    max-width: 560px;
-    margin: 6px auto 0;
-    line-height: 1.6;
+    font-size: 15px;
+    color: #5C5752;
+    margin-top: 2px;
+    line-height: 1.55;
   }
 
-  .divider {
-    width: 110px;
+  /* صندوق الرسالة المنقط */
+  .welcome-box {
+    background: var(--note-bg);
+    border: 1.5px dashed #DEC694;
+    border-radius: 18px;
+    padding: 24px 18px;
+    margin: 24px auto;
+    max-width: 580px;
+  }
+
+  .welcome-ar {
+    font-family: 'Aref Ruqaa', 'Amiri', serif;
+    font-size: 24px;
+    font-weight: 700;
+    color: #3A322B;
+    line-height: 1.75;
+  }
+
+  .welcome-en {
+    font-family: 'Montserrat', sans-serif;
+    direction: ltr;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.6px;
+    color: #4A443F;
+    margin-top: 12px;
+    line-height: 1.75;
+    text-transform: uppercase;
+  }
+
+  .quran-verse {
+    font-family: 'Amiri', serif;
+    font-size: 27px;
+    font-weight: 700;
+    color: #2B2623;
+    line-height: 1.95;
+    max-width: 580px;
+    margin: 18px auto 8px;
+  }
+
+  .diamond-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin: 20px auto;
+    max-width: 260px;
+  }
+
+  .diamond-divider::before,
+  .diamond-divider::after {
+    content: "";
+    flex: 1;
     height: 1px;
-    background: linear-gradient(to right, transparent, var(--gold), transparent);
-    margin: 22px auto;
+    background: linear-gradient(to right, transparent, var(--gold-soft), var(--gold));
+  }
+
+  .diamond-divider::after {
+    background: linear-gradient(to left, transparent, var(--gold-soft), var(--gold));
+  }
+
+  .diamond-icon {
+    color: var(--gold);
+    font-size: 13px;
+    line-height: 1;
   }
 
   .names-ar {
     font-family: 'Amiri', serif;
-    font-size: 46px;
+    font-size: 44px;
     font-weight: 700;
     color: var(--ink);
     line-height: 1.25;
-    margin-top: 10px;
   }
 
   .names-en {
     font-family: 'Cormorant Garamond', serif;
-    font-size: 36px;
+    font-size: 34px;
     font-weight: 700;
     color: var(--ink);
     direction: ltr;
     line-height: 1.2;
-    margin-top: 2px;
   }
 
   .heart {
-    color: var(--gold);
-    margin: 0 8px;
-    font-size: 0.78em;
+    color: #E04F5F;
+    margin: 0 6px;
+    font-size: 0.8em;
   }
 
   .tag {
@@ -273,29 +350,31 @@
     letter-spacing: 3px;
     color: var(--gold);
     font-weight: 700;
-    margin-top: 10px;
+    margin-top: 8px;
   }
 
   .heading-ar {
     font-family: 'Amiri', serif;
     font-size: 30px;
-    color: var(--ink);
+    font-weight: 700;
+    color: var(--gold);
     line-height: 1.25;
   }
 
   .heading-en {
     font-family: 'Cormorant Garamond', serif;
-    font-size: 22px;
+    font-size: 21px;
     font-weight: 600;
-    color: var(--gold);
+    color: var(--muted);
     direction: ltr;
-    margin-bottom: 18px;
+    margin-top: 2px;
   }
 
   .grid-3 {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
     gap: 14px;
+    margin-top: 16px;
   }
 
   .info-box {
@@ -331,7 +410,7 @@
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 10px;
-    margin-top: 12px;
+    margin-top: 16px;
   }
 
   .cd-box {
@@ -389,21 +468,16 @@
     transform: translateY(-2px);
   }
 
-  .footer-note {
-    margin-top: 16px;
-    font-size: 14px;
-    color: var(--ink);
-  }
-
-  .footer-note-en {
-    font-family: 'Montserrat', sans-serif;
-    direction: ltr;
-    font-size: 13px;
-    color: var(--muted);
-    margin-top: 2px;
-  }
-
   @media (max-width: 480px) {
+    .bismillah-ar {
+      font-size: 28px;
+    }
+    .welcome-ar {
+      font-size: 20px;
+    }
+    .quran-verse {
+      font-size: 22px;
+    }
     .names-ar {
       font-size: 36px;
     }
@@ -436,7 +510,7 @@
   </div>
 
   <!-- زر الصوت العائم -->
-  <button id="audio-btn" class="audio-fab" onclick="toggleAudio()">🔇 تشغيل الموسيقى | Music</button>
+  <button id="audio-btn" class="audio-fab paused" onclick="toggleAudio()">⏸ إيقاف الموسيقى</button>
   <audio id="bg-music" loop>
     <source src="music.mp3" type="audio/mpeg">
   </audio>
@@ -444,18 +518,47 @@
   <!-- محتوى الدعوة -->
   <main class="page">
     <section class="card">
-      <div class="bismillah">بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ</div>
-      <p class="lead-ar">
-        وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً
-      </p>
-      <p class="lead-en">
-        “And of His signs is that He created for you from yourselves mates that you may find tranquility in them; and He placed between you affection and mercy.”
-      </p>
+      <!-- بوكيه الورد داخل إطار دائري ذهبي -->
+      <div class="bouquet-ring">
+        <div class="bouquet-inner fallback" id="bouquet-box">
+          <img src="bouquet.jpg" alt="بوكيه ورد" class="bouquet-img" onload="document.getElementById('bouquet-box').classList.remove('fallback')" onerror="document.getElementById('bouquet-box').classList.add('fallback')">
+          <svg class="bouquet-svg" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="38" cy="54" rx="14" ry="7" transform="rotate(-35 38 54)" fill="#7EA16B"/>
+            <ellipse cx="82" cy="54" rx="14" ry="7" transform="rotate(35 82 54)" fill="#7EA16B"/>
+            <ellipse cx="44" cy="36" rx="12" ry="6" transform="rotate(-55 44 36)" fill="#9BB889"/>
+            <ellipse cx="76" cy="36" rx="12" ry="6" transform="rotate(55 76 36)" fill="#9BB889"/>
+            <circle cx="60" cy="40" r="13" fill="#E87A90"/>
+            <circle cx="41" cy="48" r="10" fill="#F29CB0"/>
+            <circle cx="79" cy="48" r="10" fill="#F29CB0"/>
+            <circle cx="60" cy="24" r="5.5" fill="#F7B8C6"/>
+            <polygon points="35,58 85,58 72,95 48,95" fill="#F3ECE0" stroke="#C7A155" stroke-width="1.8"/>
+            <path d="M46 66C55 72 65 72 74 66" stroke="#B89246" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </div>
 
-      <div class="divider"></div>
+      <!-- البسملة -->
+      <div class="bismillah-ar">بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ</div>
+      <div class="bismillah-en">In the name of Allah, the Most Gracious, the Most Merciful</div>
 
-      <p class="lead-ar">يتشرف أهل العروسين بدعوتكم لمشاركتنا فرحة العمر وحضور حفل زفاف</p>
-      <p class="lead-en">Together with their families, joyfully invite you to celebrate the wedding of</p>
+      <!-- صندوق الترحيب المنقط -->
+      <div class="welcome-box">
+        <div class="welcome-ar">
+          بقلوب مليئة بالحب والامتنان، ندعوكم بكل سرور لمشاركتنا الاحتفال بيوم زفافنا ❤️❤️
+        </div>
+        <div class="welcome-en">
+          WITH HEARTS FULL OF LOVE AND GRATITUDE, WE JOYFULLY INVITE YOU TO JOIN US IN CELEBRATING OUR WEDDING DAY ❤️❤️
+        </div>
+      </div>
+
+      <!-- الآية القرآنية -->
+      <div class="quran-verse">
+        ﴿ وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً ﴾
+      </div>
+
+      <div class="diamond-divider">
+        <span class="diamond-icon">❖</span>
+      </div>
 
       <h1 class="names-ar">محمد <span class="heart">♥</span> دعاء</h1>
       <div class="names-en">Mohamed <span class="heart">♥</span> Doaa</div>
@@ -465,6 +568,10 @@
     <section class="card">
       <h2 class="heading-ar">تفاصيل الحفل</h2>
       <div class="heading-en">Wedding Details</div>
+
+      <div class="diamond-divider">
+        <span class="diamond-icon">❖</span>
+      </div>
 
       <div class="grid-3">
         <div class="info-box">
@@ -490,90 +597,17 @@
         📍 الموقع على الخريطة
         <span>View on Google Maps</span>
       </a>
-
-      <p class="footer-note">حضوركم يسعدنا ويتمم فرحتنا</p>
-      <p class="footer-note-en">Your presence completes our joy</p>
     </section>
 
     <section class="card">
-      <h2 class="heading-ar">العد التنازلي للفرحة</h2>
-      <div class="heading-en">Countdown to the Big Day</div>
+      <h2 class="heading-ar">العد التنازلي ليومنا المنتظر</h2>
+      <div class="heading-en">Countdown to our awaited day</div>
+
+      <div class="diamond-divider">
+        <span class="diamond-icon">❖</span>
+      </div>
 
       <div class="countdown">
         <div class="cd-box">
           <span class="cd-num" id="days">00</span>
-          <span class="cd-lbl-ar">يوم</span>
-          <span class="cd-lbl-en">Days</span>
-        </div>
-        <div class="cd-box">
-          <span class="cd-num" id="hours">00</span>
-          <span class="cd-lbl-ar">ساعة</span>
-          <span class="cd-lbl-en">Hours</span>
-        </div>
-        <div class="cd-box">
-          <span class="cd-num" id="minutes">00</span>
-          <span class="cd-lbl-ar">دقيقة</span>
-          <span class="cd-lbl-en">Minutes</span>
-        </div>
-        <div class="cd-box">
-          <span class="cd-num" id="seconds">00</span>
-          <span class="cd-lbl-ar">ثانية</span>
-          <span class="cd-lbl-en">Seconds</span>
-        </div>
-      </div>
-    </section>
-  </main>
-
-<script>
-  const audio = document.getElementById('bg-music');
-  const audioBtn = document.getElementById('audio-btn');
-  let isPlaying = false;
-
-  function openInvitation() {
-    document.getElementById('envelope-overlay').classList.add('opened');
-    audio.play().then(() => {
-      isPlaying = true;
-      audioBtn.textContent = '🔊 إيقاف الموسيقى | Pause';
-      audioBtn.classList.add('playing');
-    }).catch(() => {});
-  }
-
-  function toggleAudio() {
-    if (isPlaying) {
-      audio.pause();
-      audioBtn.textContent = '🔇 تشغيل الموسيقى | Music';
-      audioBtn.classList.remove('playing');
-    } else {
-      audio.play();
-      audioBtn.textContent = '🔊 إيقاف الموسيقى | Pause';
-      audioBtn.classList.add('playing');
-    }
-    isPlaying = !isPlaying;
-  }
-
-  const weddingDate = new Date("2026-12-15T18:00:00").getTime();
-
-  function updateCountdown() {
-    const now = new Date().getTime();
-    const diff = weddingDate - now;
-
-    if (diff <= 0) {
-      document.getElementById('days').textContent = "0";
-      document.getElementById('hours').textContent = "0";
-      document.getElementById('minutes').textContent = "0";
-      document.getElementById('seconds').textContent = "0";
-      return;
-    }
-
-    document.getElementById('days').textContent = Math.floor(diff / (1000 * 60 * 60 * 24));
-    document.getElementById('hours').textContent = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-    document.getElementById('minutes').textContent = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
-    document.getElementById('seconds').textContent = Math.floor((diff % (1000 * 60)) / 1000);
-  }
-
-  updateCountdown();
-  setInterval(updateCountdown, 1000);
-</script>
-
-</body>
-</html>
+          <span class="cd-lbl-ar">يوم
